@@ -1,0 +1,14 @@
+<h1>マイページ</h1>
+
+<p>名前：<%= @user.name %></p>
+<p>メールアドレス：<%= @user.email %></p>
+
+<h2>LINE連携</h2>
+<p>
+  <% if @user.line_identity.present? %>
+    連携済み（<%= @user.line_identity.display_name %>）
+  <% else %>
+    <p>未連携</p>
+    <p><%= link_to "LINEと連携する", auth_line_path %></p>
+  <% end %>
+</p>

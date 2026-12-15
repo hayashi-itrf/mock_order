@@ -1,0 +1,15 @@
+<h1>注文履歴</h1>
+
+<% if @orders.empty? %>
+  <p>注文履歴はまだありません</p>
+<% else %>
+  <ul>
+    <% @orders.each do |order| %>
+      <li>
+        <%= link_to order.order_number, order_path(order) %>：
+        <%= order.total_amount %>円（<%= order.status %>）
+        <%= order.ordered_at.strftime("%Y/%m/%d %H:%M") %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  order_number: MyString
+  total_amount: 1
+  status: MyString
+  ordered_at: 2026-12-12 18:58:16
+  line_notified_at: 2026-12-12 18:58:16
+
+two:
+  user: two
+  order_number: MyString
+  total_amount: 1
+  status: MyString
+  ordered_at: 2026-12-12 18:58:16
+  line_notified_at: 2026-12-12 18:58:16

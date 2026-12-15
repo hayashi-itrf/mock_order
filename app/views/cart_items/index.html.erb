@@ -1,0 +1,22 @@
+<h1>カート</h1>
+
+<% if @cart_items.empty? %>
+  <p>カートは空です</p>
+<% else %>
+  <ul>
+    <% @cart_items.each do |item| %>
+      <li>
+        <%= item.product.name %>：<%= item.product.price %>円 × <%= item.quantity %>個
+        ＝ <%= item.product.price * item.quantity %>円
+        <% if item.quantity > item.product.stock %>
+          <span style="color: red;">在庫が<%= item.product.stock %>個しかありません</span>
+        <% end %>
+        <%= button_to "削除", cart_item_path(item), method: :delete %>
+      </li>
+    <% end %>
+  </ul>
+  <p>合計：<%= @total %>円</p>
+  <%= button_to "注文を確定する", orders_path %>
+<% end %>
+
+<p><%= link_to "商品一覧に戻る", products_path %></p>

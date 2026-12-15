@@ -1,0 +1,14 @@
+<h1>商品一覧</h1>
+
+<ul>
+  <% @products.each do |product| %>
+    <li><%= link_to product.name, product_path(product) %>：<%= product.price %>円
+        <% if product.stock.zero? %>
+          （売り切れ）
+        <% else %>
+          （在庫 <%= product.stock %>）
+        <% end %>
+    </li>
+  <% end %>
+
+</ul>

@@ -1,0 +1,13 @@
+<h1>注文 <%= @order.order_number %></h1>
+
+<p>状態：<%= @order.status %>／注文日時：<%= @order.ordered_at.strftime("%Y/%m/%d %H:%M") %></p>
+
+<ul>
+  <% @order.order_items.each do |item| %>
+    <li><%= item.product_name %>：<%= item.unit_price %>円 × <%= item.quantity %>個 ＝ <%= item.unit_price * item.quantity %>円</li>
+  <% end %>
+</ul>
+
+<p>合計：<%= @order.total_amount %>円</p>
+
+<p><%= link_to "注文履歴に戻る", orders_path %></p>
