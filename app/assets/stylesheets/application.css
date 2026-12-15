@@ -72,3 +72,25 @@ button {
     color: #fff;
     cursor: pointer;
 }
+
+/* エラー項目のレイアウト崩れ防止＆強調 */
+.field_with_errors {
+    display: inline;
+}
+
+.field_with_errors input {
+    border: 1px solid #d9534f;
+    background-color: #fdf3f3;
+}
+
+/* フォーム：ラベルの幅を揃えて入力欄の開始位置を統一 */
+form label {
+    display: inline-block;
+    width: 11em;
+}
+
+/* 商品一覧：商品名の幅を揃えて価格の開始位置を統一 */
+.products li a {
+    display: inline-block;
+    width: 12em;
+}

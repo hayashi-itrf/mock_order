@@ -1,0 +1,39 @@
+ja:
+  activerecord:
+    attributes:
+      user:
+        name: 名前
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認用）
+      product:
+        name: 商品名
+        description: 説明
+        price: 価格
+        stock: 在庫
+      cart_item:
+        quantity: 数量
+      order:
+        order_number: 注文番号
+        total_amount: 合計金額
+        status: ステータス
+      order_item:
+        product_name: 商品名
+        unit_price: 単価
+        quantity: 数量
+      line_identity:
+        line_user_id: LINEユーザーID
+      delivery:
+        kind: 種別
+        status: ステータス
+    errors:
+      format: "%{attribute}%{message}"
+      messages:
+        blank: を入力してください
+        taken: はすでに存在します
+        confirmation: と%{attribute}の入力が一致しません
+        invalid: は不正な値です
+        not_a_number: は数値で入力してください
+        not_an_integer: は整数で入力してください
+        greater_than: は%{count}より大きい値にしてください
+        greater_than_or_equal_to: は%{count}以上の値にしてください

@@ -1,6 +1,6 @@
 <h1>商品一覧</h1>
 
-<ul>
+<ul class="products">
   <% @products.each do |product| %>
     <li><%= link_to product.name, product_path(product) %>：<%= product.price %>円
         <% if product.stock.zero? %>
