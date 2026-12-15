@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   # get "products/index"
+  root "products#index"
   resources :products, only: %i[index show]
   resources :users, only: %i[new create]
   resource :session, only: %i[new create destroy]
