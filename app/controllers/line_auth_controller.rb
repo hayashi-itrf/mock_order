@@ -4,15 +4,13 @@ require "json"
 class LineAuthController < ApplicationController
   before_action :require_login
 
-  CALLBACK_URL = "http://localhost:3000/auth/line/callback"
-
   def start
     state = SecureRandom.hex(16)
     session[:line_state] = state
     query = URI.encode_www_form(
       response_type: "code",
       client_id: ENV.fetch("LINE_LOGIN_CHANNEL_ID"),
-      redirect_uri: CALLBACK_URL,
+      redirect_uri: callback_url,
       state: state,
       scope: "profile openid"
     )
@@ -48,12 +46,16 @@ class LineAuthController < ApplicationController
 
   private
 
+  def callback_url
+    "#{request.base_url}/auth/line/callback"
+  end
+
   def exchange_code(code)
     uri = URI("https://api.line.me/oauth2/v2.1/token")
     response = Net::HTTP.post_form(uri, {
       grant_type: "authorization_code",
       code: code,
-      redirect_uri: CALLBACK_URL,
+      redirect_uri: callback_url,
       client_id: ENV.fetch("LINE_LOGIN_CHANNEL_ID"),
       client_secret: ENV.fetch("LINE_LOGIN_CHANNEL_SECRET")
     })

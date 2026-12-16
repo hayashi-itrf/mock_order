@@ -7,6 +7,7 @@
 <p>
   <% if @user.line_identity.present? %>
     連携済み（<%= @user.line_identity.display_name %>）
+    <%= button_to "連携を解除する", line_identity_path, method: :delete, data: { turbo_confirm: "LINE連携を解除しますか？" } %>
   <% else %>
     <p>未連携</p>
     <p><%= link_to "LINEと連携する", auth_line_path %></p>

@@ -7,6 +7,7 @@ Rails.application.routes.draw do
   resource :mypage, only: %i[show]
   resources :cart_items, only: %i[index create destroy]
   resources :orders, only: %i[index show create]
+  resource :line_identity, only: [:destroy]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
