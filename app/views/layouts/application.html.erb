@@ -30,6 +30,7 @@
         <%= current_user.name %> さん
         <%= link_to "カート", cart_items_path %>
         <%= link_to "マイページ", mypage_path %>
+        <%= link_to "注文履歴", orders_path %>
         <%= button_to "ログアウト", session_path, method: :delete %>
       <% else %>
         <%= link_to "ログイン", new_session_path %>
