@@ -2,6 +2,14 @@ class LineWebhooksController < ApplicationController
   skip_before_action :verify_authenticity_token
 
   def create
+
+    body = request.body.read
+
+    unless valid_signature?(body)
+      head :bad_request
+      return
+    end
+
     events = JSON.parse(request.body.read)["events"] || []
 
     events.each do |event|
@@ -20,5 +28,15 @@ class LineWebhooksController < ApplicationController
     end
 
     head :ok
+  end
+
+  private
+
+  def valid_signature?(body)
+    signature = request.headers["X-Line-Signature"]
+    return false if signature.blank?
+
+    hash = OpenSSL::HMAC.digest(OpenSSL::Digest::SHA256.new, ENV.fetch("LINE_MESSAGING_CHANNEL_SECRET"), body)
+    ActiveSupport::SecurityUtils.secure_compare(Base64.strict_encode64(hash), signature)
   end
 end
