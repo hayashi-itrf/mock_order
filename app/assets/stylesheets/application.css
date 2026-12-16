@@ -105,6 +105,17 @@ header span {
     white-space: nowrap;
 }
 
+/* ログアウトボタンを他のリンクと同じ見た目に */
+header form button {
+    background: none;
+    border: none;
+    color: #fff;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0.25em 0.5em;
+}
+
 @media (max-width: 600px) {
     header {
         row-gap: 0.25em;
