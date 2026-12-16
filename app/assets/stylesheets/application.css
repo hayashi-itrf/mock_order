@@ -94,3 +94,27 @@ form label {
     display: inline-block;
     width: 12em;
 }
+
+/* ヘッダー：狭い画面では項目ごと折り返す */
+header {
+    flex-wrap: wrap;
+}
+
+header a,
+header span {
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    header {
+        row-gap: 0.25em;
+    }
+
+    header form {
+        margin-left: 0;
+    }
+
+    .products li {
+        font-size: 0.9em;
+    }
+}
