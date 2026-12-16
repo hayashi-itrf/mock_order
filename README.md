@@ -27,7 +27,7 @@ ECサイトの注文フローを題材に、会員情報とLINEのIDをひも付
 
 - Ruby 3.3.9 / Ruby on Rails 8.1
 - DB：開発環境は SQLite、本番環境は PostgreSQL（Neon）
-- デプロイ：Render（予定）
+- デプロイ：Render
 - 外部API：LINEログイン、Messaging API
 
 ## データモデル（7テーブル）
@@ -49,3 +49,34 @@ bundle install
 bin/rails db:prepare
 bin/rails db:seed
 bin/rails server
+```
+
+## デプロイ
+
+Render（無料プラン）で公開しています。DBは Neon（PostgreSQL）です。
+
+https://mock-order.onrender.com
+
+※ 無料プランのため、しばらくアクセスがないとスリープ状態になり、初回アクセスに1分ほどかかります
+
+## デモ用アカウント
+
+seed で作成されます（本番環境にも入っています）。
+
+- メールアドレス：demo@example.com
+- パスワード：password123
+
+## 環境変数（LINE連携を使う場合）
+
+プロジェクトのルートに `.env` を置き、以下を設定してください（値は各自の LINE Developers コンソールで発行したもの）。
+
+```
+LINE_LOGIN_CHANNEL_ID
+LINE_LOGIN_CHANNEL_SECRET
+LINE_MESSAGING_CHANNEL_SECRET
+LINE_MESSAGING_ACCESS_TOKEN
+```
+
+## 備考
+
+個人の学習用プロジェクトです。実在する店舗・サービスではありません。
