@@ -1,23 +1,15 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
-
+/* 全体 */
 body {
     font-family: sans-serif;
     margin: 0;
     color: #222;
 }
 
+/* ヘッダー */
 header {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 20px;
     padding: 12px 20px;
     background: #06c755;
@@ -30,10 +22,27 @@ header a {
     font-weight: bold;
 }
 
-header form {
+header a,
+header span {
+    white-space: nowrap;
+}
+
+/* ログアウトボタンを他のリンクと同じ見た目に */
+header form button {
+    background: none;
+    border: none;
+    color: #fff;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0.25em 0.5em;
+}
+
+.current-user {
     margin-left: auto;
 }
 
+/* メイン領域 */
 main {
     max-width: 800px;
     margin: 0 auto;
@@ -73,6 +82,16 @@ button {
     cursor: pointer;
 }
 
+/* フォーム：ラベルの幅を揃えて入力欄の開始位置を統一 */
+form label {
+    display: inline-block;
+    width: 11em;
+}
+
+.label-top {
+    vertical-align: top;
+}
+
 /* エラー項目のレイアウト崩れ防止＆強調 */
 .field_with_errors {
     display: inline;
@@ -83,49 +102,13 @@ button {
     background-color: #fdf3f3;
 }
 
-/* フォーム：ラベルの幅を揃えて入力欄の開始位置を統一 */
-form label {
-    display: inline-block;
-    width: 11em;
-}
-
 /* 商品一覧：商品名の幅を揃えて価格の開始位置を統一 */
 .products li a {
     display: inline-block;
     width: 12em;
 }
 
-/* ヘッダー：狭い画面では項目ごと折り返す */
-header {
-    flex-wrap: wrap;
-}
-
-header a,
-header span {
-    white-space: nowrap;
-}
-
-/* ログアウトボタンを他のリンクと同じ見た目に */
-header form button {
-    background: none;
-    border: none;
-    color: #fff;
-    font: inherit;
-    font-weight: bold;
-    cursor: pointer;
-    padding: 0.25em 0.5em;
-}
-
-table {
-    border-collapse: collapse;
-}
-th,
-td {
-    border: 1px solid #ccc;
-    padding: 0.4em 0.8em;
-    text-align: left;
-}
-
+/* 顧客一覧 */
 .customers li {
     display: block;
 }
@@ -139,17 +122,9 @@ td {
     font-size: 1.05em;
 }
 
-.label-top {
-    vertical-align: top;
-}
-
 @media (max-width: 600px) {
     header {
         row-gap: 0.25em;
-    }
-
-    header form {
-        margin-left: 0;
     }
 
     .products li {
