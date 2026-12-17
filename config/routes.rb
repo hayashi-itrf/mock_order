@@ -25,4 +25,8 @@ Rails.application.routes.draw do
   get "auth/line", to: "line_auth#start", as: :auth_line
   get "auth/line/callback", to: "line_auth#callback"
   post "line/webhook", to: "line_webhooks#create"
+
+  namespace :admin do
+    resources :users, only: [ :index ]
+  end
 end
