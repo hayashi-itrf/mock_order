@@ -34,3 +34,10 @@ products.each do |attrs|
     p.stock = attrs[:stock]
   end
 end
+
+User.find_or_create_by!(email: "admin@example.com") do |user|
+  user.name = "デモ管理者"
+  user.password = "password123"
+  user.password_confirmation = "password123"
+  user.admin = true
+end
