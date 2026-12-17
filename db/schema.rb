@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_144435) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_122155) do
   create_table "cart_items", force: :cascade do |t|
     t.integer "user_id", null: false
     t.integer "product_id", null: false
@@ -23,7 +23,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_144435) do
 
   create_table "deliveries", force: :cascade do |t|
     t.integer "user_id", null: false
-    t.integer "order_id", null: false
+    t.integer "order_id"
     t.string "kind"
     t.datetime "sent_at"
     t.string "status"

@@ -1,0 +1,13 @@
+<h1>配信履歴</h1>
+
+<ul class="customers">
+  <% @deliveries.each do |delivery| %>
+    <li>
+      <div><span class="label">日時</span>: <%= delivery.created_at.strftime("%Y/%m/%d %H:%M") %></div>
+      <div><span class="label">宛先</span>: <%= delivery.user.name %></div>
+      <div><span class="label">種別</span>: <%= delivery.kind %></div>
+      <div><span class="label">結果</span>: <%= delivery.status %></div>
+      <div><span class="label">注文番号</span>: <%= delivery.order&.order_number || "—" %></div>
+    </li>
+  <% end %>
+</ul>

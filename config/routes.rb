@@ -28,5 +28,7 @@ Rails.application.routes.draw do
 
   namespace :admin do
     resources :users, only: [ :index ]
+    resources :deliveries, only: [ :create ]
+    resources :deliveries, only: [ :create, :index ]
   end
 end

@@ -2,7 +2,8 @@ class Admin::UsersController < ApplicationController
   before_action :require_admin
 
   def index
-    @users = User.includes(:line_identity, :orders).order(:id)
+    @users = User.segment(params)
+    @products = Product.order(:id)
   end
 
   private

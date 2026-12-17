@@ -1,5 +1,25 @@
 <h1>顧客一覧</h1>
 
+<p><%= link_to "配信履歴", admin_deliveries_path %></p>
+
+<%= form_with url: admin_users_path, method: :get do |f| %>
+  <div>
+    <label>友だち状態</label>
+    <%= f.select :friend, [ [ "すべて", "" ], [ "友だちのみ", "following" ] ], selected: params[:friend] %>
+  </div>
+  <div>
+    <label>購入回数</label>
+    <%= f.number_field :min_orders, value: params[:min_orders], min: 0 %> 回以上
+  </div>
+  <div>
+    <label>購入した商品</label>
+    <%= f.collection_select :product_id, @products, :id, :name, { include_blank: "指定なし", selected: params[:product_id] } %>
+  </div>
+  <%= f.submit "絞り込む" %>
+<% end %>
+
+<p>該当：<%= @users.size %>件</p>
+
 <ul class="customers">
   <% @users.each do |user| %>
     <li>
@@ -12,3 +32,16 @@
     </li>
   <% end %>
 </ul>
+
+<h2>セグメント配信</h2>
+
+<%= form_with url: admin_deliveries_path, method: :post do |f| %>
+  <%= f.hidden_field :friend, value: params[:friend] %>
+  <%= f.hidden_field :min_orders, value: params[:min_orders] %>
+  <%= f.hidden_field :product_id, value: params[:product_id] %>
+  <div>
+    <label class="label-top">メッセージ</label>
+    <%= f.text_area :message, rows: 4, cols: 40 %>
+  </div>
+  <%= f.submit "この条件で配信する" %>
+<% end %>

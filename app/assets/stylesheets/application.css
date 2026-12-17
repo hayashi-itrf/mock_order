@@ -139,6 +139,10 @@ td {
     font-size: 1.05em;
 }
 
+.label-top {
+    vertical-align: top;
+}
+
 @media (max-width: 600px) {
     header {
         row-gap: 0.25em;
