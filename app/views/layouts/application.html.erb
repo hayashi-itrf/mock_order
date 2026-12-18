@@ -21,6 +21,7 @@
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+    <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   </head>
 
   <body>
@@ -39,6 +40,7 @@
           <%= link_to "ログイン", new_session_path %>
           <%= link_to "会員登録", new_user_path %>
         <% end %>
+        <p id="liff-status"></p>
       </header>
 
     <% flash.each do |type, message| %>
@@ -49,5 +51,21 @@
       <%= yield %>
     </main>
 
+    <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+    const status = document.getElementById("liff-status");
+    try {
+    await liff.init({ liffId: "2013270772-Fu5svogQ"});
+    if (liff.isInClient()) {
+    const profile = await liff.getProfile();
+    status.textContent = "LINE表示名：" + profile.displayName + "（userId: " + profile.userId + "）";
+    } else {
+    status.textContent = "LINEアプリ外で開いています";
+    }
+    } catch (e) {
+    status.textContent = "LIFF初期化エラー：" + e.message;
+    }
+    });
+    </script>
   </body>
 </html>
