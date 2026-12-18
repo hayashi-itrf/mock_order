@@ -53,18 +53,18 @@
 
     <script>
     document.addEventListener("DOMContentLoaded", async () => {
-    const status = document.getElementById("liff-status");
-    try {
-    await liff.init({ liffId: "2013270772-Fu5svogQ"});
-    if (liff.isInClient()) {
-    const profile = await liff.getProfile();
-    status.textContent = "LINE表示名：" + profile.displayName + "（userId: " + profile.userId + "）";
-    } else {
-    status.textContent = "LINEアプリ外で開いています";
-    }
-    } catch (e) {
-    status.textContent = "LIFF初期化エラー：" + e.message;
-    }
+        const status = document.getElementById("liff-status");
+        try {
+            await liff.init({ liffId: "2013270772-Fu5svogQ"});
+            if (liff.isInClient()) {
+                const profile = await liff.getProfile();
+                status.textContent = "LINE表示名：" + profile.displayName + "（userId: " + profile.userId + "）";
+            } else {
+                status.textContent = "";
+            }
+        } catch (e) {
+            status.textContent = "LIFF初期化エラー：" + e.message;
+        }
     });
     </script>
   </body>
