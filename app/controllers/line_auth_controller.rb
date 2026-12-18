@@ -44,6 +44,14 @@ class LineAuthController < ApplicationController
     redirect_to mypage_path, notice: "LINEと連携しました"
   end
 
+  def mini_app
+    response = Net::HTTP.post_form(
+    URI("https://api.line.me/oauth2/v2.1/verify"),
+    { "id_token" => params[:id_token], "client_id" => "2013270772"}
+    )
+    render json: JSON.parse(response.body)
+  end
+
   private
 
   def callback_url
