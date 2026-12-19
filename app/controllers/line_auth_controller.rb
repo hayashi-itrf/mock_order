@@ -4,7 +4,7 @@ require "json"
 class LineAuthController < ApplicationController
 
   skip_before_action :verify_authenticity_token, only: :mini_app
-  before_action :require_login
+  before_action :require_login, except: :mini_app
 
   def start
     state = SecureRandom.hex(16)
