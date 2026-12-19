@@ -2,6 +2,8 @@ require "net/http"
 require "json"
 
 class LineAuthController < ApplicationController
+
+  skip_before_action :verify_authenticity_token, only: :mini_app
   before_action :require_login
 
   def start
