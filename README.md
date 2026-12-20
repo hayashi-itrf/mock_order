@@ -59,10 +59,16 @@ https://mock-order.onrender.com
 
 seed で作成されます（本番環境にも入っています）。
 
+### 一般ユーザー用
+
 - メールアドレス：demo@example.com
 - パスワード：password123
 
-- メールアドレス：admin@example.com（デモ管理者）
+### 管理者用
+
+顧客一覧・セグメント配信などの管理画面を確認できます。
+
+- メールアドレス：admin@example.com
 - パスワード：password123
 
 ## 体験手順（LINE連携・ミニアプリ）
