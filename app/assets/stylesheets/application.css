@@ -144,14 +144,15 @@ form label {
 @media (max-width: 600px) {
     header {
         row-gap: 0.25em;
-        column-gap: 12px;
-        font-size: 0.9em;
+        column-gap: 8px;
+        font-size: 0.85em;
+        padding: 12px;
     }
 
     .header-nav {
-        gap: 12px;
+        gap: 8px;
     }
-
+    
     .header-user {
         flex-basis: 100%;
         justify-content: flex-end;
