@@ -3,7 +3,9 @@ class Product < ApplicationRecord
   has_many :cart_items, dependent: :destroy
 
   # 注文明細には dependent を付けていない（アプリ独自の判断）。
-  # 注文明細は購入履歴の証跡なので、商品を消しても履歴は残す
+  # 注文明細は購入履歴の証跡なので、明細まで連鎖削除はしない。
+  # なお DB に外部キー制約（order_items → products）があるため、明細のある商品は
+  # 削除自体が DB に止められる（schema.rb の add_foreign_key で確認済み）
   has_many :order_items
 
   validates :name, presence: true
