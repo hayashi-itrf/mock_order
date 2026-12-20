@@ -52,6 +52,15 @@ header form button {
     margin-left: auto;
 }
 
+/* 空のときは段を作らない（スマホで余分な緑の帯が出るのを防ぐ） */
+#liff-status {
+    margin: 0;
+}
+
+#liff-status:empty {
+    display: none;
+}
+
 /* メイン領域 */
 main {
     max-width: 800px;
@@ -153,3 +162,4 @@ form label {
         font-size: 0.9em;
     }
 }
+
