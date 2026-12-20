@@ -68,14 +68,20 @@ class OrdersController < ApplicationController
     # LINE通知はトランザクションの「外」で送る。
     # 注文（DB）は確定済みで、通知に失敗しても注文まで巻き戻さないため
     if current_user.line_identity.present?
-      lines = order.order_items.map { |item| "#{item.product_name} × #{item.quantity}" }
-      text = "ご注文ありがとうございます\n注文番号：#{order.order_number}\n#{lines.join("\n")}\n合計：#{order.total_amount}円"
+      # カードの中身はステップ2の部品に組み立てさせる。
+      # orders_url は「今アクセスされているホスト」で組み立てられるURL
+      # （開発なら localhost、本番なら mock-order.onrender.com）。
+      # ホストを固定で書かないのは、コールバックURLで踏んだのと同じ理由
+      contents = OrderConfirmationFlex.build(order: order, orders_url: orders_url)
 
       # 配信記録は「pending（未送信）」で先に作り、送信結果で更新する
       delivery = order.deliveries.create!(user: current_user, kind: "order_confirmation", status: "pending")
 
-      # 実際の送信は LineNotifier に任せる（あちらは Delivery を作らない。記録は呼び出し側の仕事）
-      if LineNotifier.push(user: current_user, text: text)
+      # 実際の送信は LineNotifier に任せる（あちらは Delivery を作らない。記録は呼び出し側の仕事）。
+      # alt_text はトーク一覧やスマホの通知欄に出る代替テキスト
+      if LineNotifier.push_flex(user: current_user,
+                                alt_text: "ご注文ありがとうございます（注文番号：#{order.order_number}）",
+                                contents: contents)
         delivery.update!(status: "sent", sent_at: Time.current)
         order.update!(line_notified_at: Time.current)
       else
