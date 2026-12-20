@@ -1,33 +1,62 @@
 /* 全体 */
 body {
     font-family: sans-serif;
-    margin: 0;
+    margin: 0; /* ブラウザ標準の余白を消す */
     color: #222;
 }
 
-/* ヘッダー */
+/* ヘッダー：flex で中身を横並びにする。flex-wrap: wrap で、幅が足りなければ折り返しを許可 */
 header {
     display: flex;
-    align-items: center;
+    align-items: center; /* 縦方向は中央揃え */
     flex-wrap: wrap;
     gap: 20px;
     padding: 12px 20px;
-    background: #06c755;
+    background: #06c755; /* LINEグリーン */
     color: #fff;
 }
 
 header a {
     color: #fff;
-    text-decoration: none;
+    text-decoration: none; /* リンクの下線を消す */
     font-weight: bold;
 }
 
+/* リンクと名前は、途中で折り返して割れないようにする */
 header a,
 header span {
     white-space: nowrap;
 }
 
-/* ログアウトボタンを他のリンクと同じ見た目に */
+/* ヘッダーの左側の塊：ナビゲーションのリンク群 */
+.header-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* ヘッダーの右側の塊：名前＋ログアウト。
+   margin-left: auto は「余った余白を全部左に寄せ集めて、自分を右端へ押しやる」指定 */
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-left: auto;
+}
+
+/* LIFFの結果表示場所。空のときは段自体を消す
+   （空でも p の標準マージン分だけヘッダーが太くなる事故の対策） */
+#liff-status {
+    margin: 0;
+}
+
+#liff-status:empty {
+    display: none;
+}
+
+/* ログアウトボタンを他のリンクと同じ見た目に
+   （button_to が作る form の中の button。button の標準装飾を全部消してから揃える） */
 header form button {
     background: none;
     border: none;
@@ -38,30 +67,7 @@ header form button {
     padding: 0.25em 0.5em;
 }
 
-.header-nav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.header-user {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    margin-left: auto;
-}
-
-/* 空のときは段を作らない（スマホで余分な緑の帯が出るのを防ぐ） */
-#liff-status {
-    margin: 0;
-}
-
-#liff-status:empty {
-    display: none;
-}
-
-/* メイン領域 */
+/* メイン領域：幅を最大800pxにして中央寄せ */
 main {
     max-width: 800px;
     margin: 0 auto;
@@ -69,6 +75,7 @@ main {
     box-sizing: border-box;
 }
 
+/* flashメッセージ：緑の薄い背景＋枠のボックスで出す */
 .flash {
     max-width: 800px;
     margin: 16px auto 0;
@@ -79,11 +86,13 @@ main {
     border-radius: 6px;
 }
 
+/* リスト共通：行頭の点を消す */
 main ul {
     list-style: none;
     padding: 0;
 }
 
+/* リスト共通：1行を flex で横並びにし、下線で区切る */
 main li {
     display: flex;
     align-items: center;
@@ -92,6 +101,7 @@ main li {
     border-bottom: 1px solid #ddd;
 }
 
+/* ボタン共通の見た目（緑ボタン） */
 button {
     padding: 6px 14px;
     border: none;
@@ -107,11 +117,14 @@ form label {
     width: 11em;
 }
 
+/* 複数行の入力欄（テキストエリア）では、ラベルを上端に揃える */
 .label-top {
     vertical-align: top;
 }
 
-/* エラー項目のレイアウト崩れ防止＆強調 */
+/* エラー項目のレイアウト崩れ防止＆強調
+   field_with_errors は、バリデーションで弾かれた入力欄を Rails が自動で包む div。
+   display: inline にして、包まれてもレイアウトがずれないようにしている */
 .field_with_errors {
     display: inline;
 }
@@ -127,32 +140,37 @@ form label {
     width: 12em;
 }
 
-/* 顧客一覧 */
+/* 顧客一覧：main li の flex（横並び）を打ち消して、縦積みの段落形式にする
+   （flex が効いたままだと項目が横に並んでしまうため） */
 .customers li {
     display: block;
 }
 
+/* 顧客一覧：ラベルを固定幅にして、コロンの縦位置（X軸）を揃える */
 .customers .label {
     display: inline-block;
     width: 8em;
 }
 
+/* 顧客一覧：名前とメールだけ、他の項目より少し大きく */
 .customers .primary {
     font-size: 1.05em;
 }
 
+/* スマホ幅（600px以下）の上書き */
 @media (max-width: 600px) {
     header {
         row-gap: 0.25em;
         column-gap: 8px;
-        font-size: 0.85em;
-        padding: 12px;
+        font-size: 0.85em; /* 少し小さくして、ナビ5リンクが1行に収まるようにする */
+        padding: 12px; /* 左右の余白も詰める */
     }
 
     .header-nav {
         gap: 8px;
     }
-    
+
+    /* ユーザーの塊は丸ごと次の段に落として、その中で右寄せにする（2段組みの本体） */
     .header-user {
         flex-basis: 100%;
         justify-content: flex-end;
@@ -163,4 +181,3 @@ form label {
         font-size: 0.9em;
     }
 }
-
