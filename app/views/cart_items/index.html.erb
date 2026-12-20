@@ -6,16 +6,23 @@
   <ul>
     <% @cart_items.each do |item| %>
       <li>
+        <%# 小計はカラムに無く、その場で「価格 × 個数」を計算して出す %>
         <%= item.product.name %>：<%= item.product.price %>円 × <%= item.quantity %>個
         ＝ <%= item.product.price * item.quantity %>円
+        <%# 在庫仕様③：カート内の個数が今の在庫を超えていたら赤字で警告する。
+            追加の時点では防いでいるが、その後に在庫が減った場合にここで気づける。
+            style の直接指定は、この画面だけの強調なのでCSSに切り出していない %>
         <% if item.quantity > item.product.stock %>
           <span style="color: red;">在庫が<%= item.product.stock %>個しかありません</span>
         <% end %>
+        <%# 削除は DELETE /cart_items/:id（CartItemsController#destroy） %>
         <%= button_to "削除", cart_item_path(item), method: :delete %>
       </li>
     <% end %>
   </ul>
+  <%# @total はコントローラ側で計算して渡された合計 %>
   <p>合計：<%= @total %>円</p>
+  <%# 注文確定は POST /orders（OrdersController#create） %>
   <%= button_to "注文を確定する", orders_path %>
 <% end %>
 

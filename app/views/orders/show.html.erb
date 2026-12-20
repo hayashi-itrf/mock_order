@@ -4,6 +4,9 @@
 
 <ul>
   <% @order.order_items.each do |item| %>
+    <%# 明細の product_name と unit_price は「注文時点のコピー（スナップショット）」。
+        商品マスタから引いていないので、後で商品名や価格が変わっても、
+        この注文履歴の表示は変わらない %>
     <li><%= item.product_name %>：<%= item.unit_price %>円 × <%= item.quantity %>個 ＝ <%= item.unit_price * item.quantity %>円</li>
   <% end %>
 </ul>

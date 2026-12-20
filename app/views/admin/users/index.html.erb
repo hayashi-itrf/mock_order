@@ -2,6 +2,9 @@
 
 <p><%= link_to "配信履歴", admin_deliveries_path %></p>
 
+<%# 絞り込みフォームは GET で送る（読み取り系なので、URLに条件が残る形が素直）。
+    各入力の selected / value に params を戻しているのは、
+    絞り込みの後も「今の条件」がフォームに残るようにするため %>
 <%= form_with url: admin_users_path, method: :get do |f| %>
   <div>
     <label>友だち状態</label>
@@ -13,6 +16,7 @@
   </div>
   <div>
     <label>購入した商品</label>
+    <%# collection_select：@products の一覧から選択肢を自動で作る（値が :id、表示が :name） %>
     <%= f.collection_select :product_id, @products, :id, :name, { include_blank: "指定なし", selected: params[:product_id] } %>
   </div>
   <%= f.submit "絞り込む" %>
@@ -25,9 +29,13 @@
     <li>
       <div><span class="label">名前</span>：<span class="primary"><%= user.name %></span></div>
       <div><span class="label">メール</span>：<span class="primary"><%= user.email %></span></div>
+      <%# 連携があれば表示名、無ければ「未連携」 %>
       <div><span class="label">LINE連携</span>：<%= user.line_identity ? user.line_identity.display_name : "未連携" %></div>
       <div><span class="label">友だち状態</span>：<%= user.line_identity&.friend_status || "-" %></div>
+      <%# 注文件数はカラムに持たず、その場で数える（User.segment の includes で先読み済み） %>
       <div><span class="label">注文</span>：<%= user.orders.size %>件</div>
+      <%# 合計もその場で計算。sum(&:total_amount) は
+          sum { |order| order.total_amount } の省略記法 %>
       <div><span class="label">購入金額合計</span>：<%= user.orders.sum(&:total_amount) %>円</div>
     </li>
   <% end %>
@@ -35,11 +43,15 @@
 
 <h2>セグメント配信</h2>
 
+<%# 配信フォーム：いま画面に出ている絞り込み条件を、hidden_field でそのまま持ち回って POST する。
+    渡しているのは「誰に送るか」の名簿ではなく「条件」そのもの。
+    サーバー側（Admin::DeliveriesController#create）が User.segment を再実行して対象を決める %>
 <%= form_with url: admin_deliveries_path, method: :post do |f| %>
   <%= f.hidden_field :friend, value: params[:friend] %>
   <%= f.hidden_field :min_orders, value: params[:min_orders] %>
   <%= f.hidden_field :product_id, value: params[:product_id] %>
   <div>
+    <%# label-top は、複数行のテキストエリアに対してラベルを上端に揃えるためのクラス（CSS側） %>
     <label class="label-top">メッセージ</label>
     <%= f.text_area :message, rows: 4, cols: 40 %>
   </div>

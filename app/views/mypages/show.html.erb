@@ -11,8 +11,8 @@
     <%# 解除は DELETE で送る。turbo_confirm は送信前の確認ダイアログ %>
     <%= button_to "連携を解除する", line_identity_path, method: :delete, data: { turbo_confirm: "LINE連携を解除しますか？" } %>
   <% else %>
-  <p>未連携</p>
-  <%# auth_line_path は routes で as: :auth_line と名付けた連携入口へのリンク %>
-  <p><%= link_to "LINEと連携する", auth_line_path %></p>
-<% end %>
+    <p>未連携</p>
+    <%# auth_line_path は routes で as: :auth_line と名付けた連携入口へのリンク %>
+    <p><%= link_to "LINEと連携する", auth_line_path %></p>
+  <% end %>
 </p>

@@ -6,8 +6,10 @@
   <ul>
     <% @orders.each do |order| %>
       <li>
+        <%# 注文番号が、詳細画面へのリンクになっている %>
         <%= link_to order.order_number, order_path(order) %>：
         <%= order.total_amount %>円（<%= order.status %>）
+        <%# strftime は日時の表示整形。DBはUTC保存で、表示のとき Asia/Tokyo に直って出る %>
         <%= order.ordered_at.strftime("%Y/%m/%d %H:%M") %>
       </li>
     <% end %>
