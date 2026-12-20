@@ -74,6 +74,7 @@
 <script>
     document.addEventListener("DOMContentLoaded", async () => {
         const status = document.getElementById("liff-status");
+
         try {
             await liff.init({liffId: "2013270772-Fu5svogQ"});
             if (!liff.isInClient()) return;
@@ -90,7 +91,7 @@
                 // ログインできたので、画面を読み直してログイン後の表示にする
                 location.reload();
             } else if (data.status === "not_linked") {
-                status.textContent = "LINE連携がまだありません";
+                status.textContent = "LINE連携がまだありません。連携は通常ブラウザでマイページから行ってください";
             }
             // already_logged_in と invalid_token のときは何もしない
         } catch (e) {
