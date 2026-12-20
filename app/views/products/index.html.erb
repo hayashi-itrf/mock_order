@@ -1,13 +1,16 @@
 <h1>商品一覧</h1>
 
 <ul class="products">
+  <%# @products（コントローラで id 順に取った商品）を1件ずつ回して行にする %>
   <% @products.each do |product| %>
     <li><%= link_to product.name, product_path(product) %>：<%= product.price %>円
-        <% if product.stock.zero? %>
-          （売り切れ）
-        <% else %>
-          （在庫 <%= product.stock %>）
-        <% end %>
+      <%# 在庫仕様①の表示側：在庫0なら「売り切れ」、あれば在庫数を出す。
+            zero? は「0かどうか」を返すメソッド %>
+      <% if product.stock.zero? %>
+        （売り切れ）
+      <% else %>
+        （在庫 <%= product.stock %>）
+      <% end %>
     </li>
   <% end %>
 

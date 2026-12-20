@@ -1,5 +1,7 @@
 <h1>ログイン</h1>
 
+<%# ログインはレコードの新規作成ではないので、model: ではなく url: で送信先を指定する
+    （POST /session → SessionsController#create） %>
 <%= form_with url: session_path do |f| %>
   <div>
     <%= f.label :email, "メールアドレス" %>

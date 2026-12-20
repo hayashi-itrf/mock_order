@@ -1,5 +1,7 @@
 <h1>会員登録</h1>
 
+<%# 登録に失敗して戻ってきたとき、バリデーションのエラーを全部出す。
+    文言の日本語化は config/locales 側の仕組みで効いている %>
 <% if @user.errors.any? %>
   <ul>
     <% @user.errors.full_messages.each do |message| %>
@@ -8,6 +10,8 @@
   </ul>
 <% end %>
 
+<%# form_with model:：モデルに紐づくフォーム。
+    送信先（POST /users）や各入力欄の name は、@user から自動で決まる %>
 <%= form_with model: @user do |f| %>
   <div>
     <%= f.label :name, "名前" %>
@@ -18,6 +22,7 @@
     <%= f.email_field :email %>
   </div>
   <div>
+    <%# password_field は入力が伏せ字になり、再表示のときも値が戻らない %>
     <%= f.label :password, "パスワード" %>
     <%= f.password_field :password %>
   </div>

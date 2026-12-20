@@ -5,6 +5,9 @@
 <% if @product.stock.zero? %>
   <p>売り切れ</p>
 <% else %>
+  <%# button_to は「ボタン付きの小さなフォーム」を作るヘルパー。
+      クリックで POST /cart_items（product_id つき）が送られる。
+      状態を変える操作なので、リンク（GET）ではなくフォーム（POST）にしている %>
   <%= button_to "カートに入れる", cart_items_path(product_id: @product.id) %>
 <% end %>
 
