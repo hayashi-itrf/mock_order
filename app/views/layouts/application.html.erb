@@ -52,33 +52,30 @@
     </main>
 
     <script>
-    document.addEventListener("DOMContentLoaded", async () => {
-        const status = document.getElementById("liff-status");
-        try {
-            await liff.init({ liffId: "2013270772-Fu5svogQ"});
-            if (liff.isInClient()) {
-                const profile = await liff.getProfile();
-                status.textContent = "LINE表示名：" + profile.displayName + "（userId: " + profile.userId + "）";
-
+        document.addEventListener("DOMContentLoaded", async () => {
+            const status = document.getElementById("liff-status");
+            try {
+                await liff.init({ liffId: "2013270772-Fu5svogQ"});
+                if (!liff.isInClient()) return;
                 const idToken = liff.getIDToken();
                 const res = await fetch("/auth/line/mini_app", {
                     method: "POST",
                     headers: {
-                        "Content-Type": "application/json",
-                        "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content
+                        "Content-Type": "application/json"
                     },
                     body: JSON.stringify({ id_token: idToken})
                 });
                 const data = await res.json();
-                status.textContent += " / サーバー検証：" + (data.sub || data.error || "不明");
-
-            } else {
-                status.textContent = "";
+                if (data.status === "logged_in") {
+                    location.reload();
+                } else if (data.status === "not_linked") {
+                    status.textContent = "LINE連携がまだありません";
+                }
+            } catch (e) {
+                status.textContent = "LIFF初期化エラー：" + e.message;
             }
-        } catch (e) {
-            status.textContent = "LIFF初期化エラー：" + e.message;
-        }
-    });
+        });
     </script>
+
   </body>
 </html>

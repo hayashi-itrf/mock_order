@@ -2,7 +2,6 @@ require "net/http"
 require "json"
 
 class LineAuthController < ApplicationController
-
   skip_before_action :verify_authenticity_token, only: :mini_app
   before_action :require_login, except: :mini_app
 
@@ -48,10 +47,21 @@ class LineAuthController < ApplicationController
 
   def mini_app
     response = Net::HTTP.post_form(
-    URI("https://api.line.me/oauth2/v2.1/verify"),
-    { "id_token" => params[:id_token], "client_id" => "2013270772"}
+      URI("https://api.line.me/oauth2/v2.1/verify"),
+      { "id_token" => params[:id_token], "client_id" => "2013270772" }
     )
-    render json: JSON.parse(response.body)
+    result = JSON.parse(response.body)
+    return render json: { status: "invalid_token" } if result["sub"].blank?
+
+    identity = LineIdentity.find_by(line_user_id: result["sub"])
+    if identity.nil?
+      render json: { status: "not_linked" }
+    elsif session[:user_id] == identity.user_id
+      render json: { status: "already_logged_in" }
+    else
+      session[:user_id] = identity.user_id
+      render json: { status: "logged_in" }
+    end
   end
 
   private
